@@ -7,6 +7,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Added
 
+- Added C++17-compatible public renderer contracts for:
+  - Resource descriptors for buffers, textures, samplers, shaders, pipelines,
+    render passes, framebuffers, vertex layouts, and binding layouts.
+  - An app-owned `IRenderDevice` interface, device capabilities and creation
+    settings, backend discovery, and the `CreateRenderDevice` factory contract.
+  - A portable `ICommandRecorder` interface for rendering, compute, copy,
+    resource-barrier, and debug commands.
+  - Non-owning `Span<T>` views for APIs that consume contiguous sequences.
+- Added platform-neutral `IWindowProvider` and graphics-facing
+  `IRenderSurfaceProvider` interfaces for native-window and presentation
+  interoperability.
 - Added the initial C++17-compatible renderer core headers for:
   - Recoverable `Result<T>`, `VoidResult`, `Error`, and `ErrorCode` types.
   - Generation-checked resource handles for buffers, textures, samplers,

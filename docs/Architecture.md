@@ -10,7 +10,9 @@ contracts from host-platform and graphics-API details.
 
 ```text
 cpp/
-  include/pintor/renderer/core/  Public C++ core types
+  include/pintor/platform/       Native-window provider contracts
+  include/pintor/renderer/       Surface-provider contracts
+  include/pintor/renderer/core/  Public C++ core, descriptor, and device types
   src/core/types/                Implementations for backend and format helpers
   premake5.lua                   C++17 library and test workspace
 docs/                            Doxygen documentation pages
@@ -34,10 +36,16 @@ The present public surface is a foundational core:
 - Format helpers classify depth, stencil, and compressed formats and report
   texel sizes for uncompressed formats.
 - Backend helpers convert backend kinds and tiers to readable names.
+- Resource descriptor structures describe buffers, textures, samplers, shaders,
+  pipelines, render passes, framebuffers, vertex layouts, and binding layouts.
+- `IRenderDevice`, `ICommandRecorder`, `IWindowProvider`, and
+  `IRenderSurfaceProvider` declare the root device, command, window, and
+  presentation contracts.
+- `Span<T>` supplies non-owning contiguous views to public APIs.
 
-The repository does not yet contain a render device, command recorder,
-resource descriptor, swapchain, surface provider, GUI backend, or graphics
-backend implementation.
+These additions declare C++ interfaces and value types. The repository does
+not yet contain implementations of those interfaces, a swapchain, a GUI
+backend, or a graphics backend.
 
 ## Intended type tiers
 
@@ -46,13 +54,16 @@ The design is divided into stable tiers as the API grows:
 1. **Descriptors and core values**
    Plain structures describe resources and pipeline state. Examples include
    buffer, texture, shader, pipeline, sampler, render-pass, framebuffer, and
-   binding-layout descriptions. This tier has no device ownership.
+   binding-layout descriptions. This tier has no device ownership and is
+   declared in the public headers.
 2. **Root device interface**
    A render device owns resource lifetime and frame lifecycle, creates
-   resources, and supplies command recorders.
+   resources, and supplies command recorders. `IRenderDevice` declares this
+   contract, while concrete implementations are pending.
 3. **Recording interface**
    A command recorder accepts one portable command vocabulary for binding,
    drawing, dispatching, copying, barriers, and presentation-related work.
+   `ICommandRecorder` is the declared contract, not an implemented recorder.
 4. **Backend implementations**
    Direct backends implement graphics APIs explicitly; RHI backends implement
    the same root concepts through a higher-level abstraction.
@@ -87,8 +98,9 @@ capability and namespace foundations rather than statements of GPU support.
 ## Platform boundary
 
 Pintor should remain independent of windowing SDKs. A host application provides
-generic native-window and dimension information. Graphics-specific presentation
-can add native surface or context interoperability separately.
+generic native-window and dimension information through `IWindowProvider`.
+Graphics-specific presentation can add native surface or context
+interoperability through `IRenderSurfaceProvider`.
 
 This split keeps core resources and command semantics reusable in engines,
 tests, tools, and applications with different platform layers.

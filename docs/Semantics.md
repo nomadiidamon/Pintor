@@ -7,6 +7,18 @@ the intended semantics of APIs that are not implemented yet.
 
 ## Implemented behavior
 
+### Public interfaces and value descriptors
+
+The public headers declare C++ interfaces and descriptors for renderer
+devices, resource creation, command recording, window providers, and render
+surface providers. These declarations are available to C++ callers, but they
+do not yet have a device implementation or execute graphics operations.
+
+The descriptor types and interface methods do not perform validation or backend
+allocation by themselves. A concrete `IRenderDevice` implementation must
+provide the observable creation, destruction, mapping, frame, and submission
+behavior.
+
 ### Result and error handling
 
 `pintor::renderer::Error` contains an `ErrorCode` and a descriptive message.
@@ -84,22 +96,44 @@ Geometry and pipeline structures provide only value storage and default values.
 They do not perform validation or backend conversion in the current
 implementation.
 
+### Spans
+
+`Span<T>` is a non-owning, length-aware view over contiguous storage. It
+does not copy or retain its elements. The referenced container or array must
+remain alive and unmoved for the span's lifetime.
+
+### Resource descriptors
+
+The `ResourceDesc.hpp` umbrella and individual headers under `descriptions/`
+provide backend-neutral creation data. They include:
+
+- buffers and initial upload data;
+- textures and samplers;
+- shader modules;
+- vertex layouts;
+- graphics and compute pipeline state;
+- binding layouts;
+- render-pass attachments and framebuffers.
+
+Building these structures does not allocate resources. Allocation is exposed
+through `IRenderDevice` and remains implementation-defined until a backend is
+provided.
+
 ## Planned resource semantics
 
 The following behaviors are goals, not currently implemented:
 
-1. Resource descriptors describe creation intent and backend-neutral constraints.
-2. A resource creation method validates the descriptor and returns a typed
-   handle plus a recoverable error on failure.
-3. Destroying a resource invalidates existing handles or generation at the
+1. Concrete resource creation validates descriptors and returns a typed handle
+   plus a recoverable error on failure.
+2. Destroying a resource invalidates existing handles or generation at the
    device boundary.
-4. Command recorders accept a portable call sequence and may translate it to
+3. Command recorders accept a portable call sequence and may translate it to
    direct or RHI backend operations.
-5. Synchronization and barriers are explicit for direct backends and may be
+4. Synchronization and barriers are explicit for direct backends and may be
    tracked or inserted by RHI implementations.
-6. Resource bindings use set, binding, and resource-kind coordinates rather than
+5. Resource bindings use set, binding, and resource-kind coordinates rather than
    backend-specific texture-unit slots.
-7. Swapchain loss is recoverable and follows the `SwapchainLost` error category.
+6. Swapchain loss is recoverable and follows the `SwapchainLost` error category.
 
 Planned APIs must not change the implemented core types unless the behavior is
 documented first in this page and in API documentation.

@@ -6,9 +6,11 @@ owned by one engine or application.
 
 The project is currently in an architecture and type-foundation phase. Its
 implemented public surface is small and deliberately explicit: core renderer
-types, generation-checked handles, format helpers, backend identity, and
-recoverable error/result types. Resource creation, command recording,
-presentation, and graphics backends are planned rather than implemented.
+types, generation-checked handles, format helpers, backend identity,
+recoverable error/result types, resource and pipeline descriptors, and the
+renderer/device interfaces. The new public APIs are declaration-only; resource
+creation implementations, command execution, presentation, and graphics
+backends are not yet implemented.
 
 ## Goals
 
@@ -46,6 +48,21 @@ The headers in `cpp/include/pintor/renderer/core/` currently provide:
   state values.
 - `types/Geometry.hpp` - extents, offsets, rectangles, viewports, and clear values.
 - `Types.hpp` - a compatibility umbrella for the individual type headers.
+- `Span.hpp` - a non-owning view over contiguous element storage.
+- `ResourceDesc.hpp` - compatibility umbrella for buffer, texture, sampler,
+  shader, pipeline, render-pass, and framebuffer descriptors.
+- `RenderDevice.hpp` - the app-owned device interface, capabilities, and frame
+  lifecycle contract.
+- `DeviceFactory.hpp` - the device factory and available-backend queries.
+- `CommandRecorder.hpp` - the portable graphics, compute, copy, barrier, and
+  debug command-recording interface.
+
+Platform and renderer interop contracts are under:
+
+- `cpp/include/pintor/platform/WindowProvider.hpp` -
+  native-window handles and dimensions.
+- `cpp/include/pintor/renderer/RenderSurfaceProvider.hpp` -
+  host-window, Metal, and optional OpenGL surface hooks.
 
 Backend name and format helper implementations are in `cpp/src/core/types/`.
 The library targets C++17 for compatibility with existing C++17 projects.
@@ -54,7 +71,9 @@ The library targets C++17 for compatibility with existing C++17 projects.
 
 ```text
 cpp/
-  include/pintor/renderer/core/  Public core headers
+  include/pintor/platform/       Native-window provider contracts
+  include/pintor/renderer/       Surface-provider contracts
+  include/pintor/renderer/core/  Public core, descriptor, and device headers
   src/core/types/                Current type implementations
   premake5.lua                   C++17 Premake workspace and build toggles
 docs/
@@ -92,13 +111,12 @@ Dear ImGui implementation is present in the current checkout.
 
 Planned work includes:
 
-1. Resource descriptors and descriptor/factory APIs.
-2. An app-owned render-device interface and command recorder.
-3. Direct OpenGL and Vulkan implementations.
-4. An NVRHI-backed implementation.
-5. Window and render-surface adapters.
-6. A peer GUI backend and explicit renderer binding.
-7. Tests and runnable examples.
+1. Concrete device, resource, and command implementations.
+2. Direct OpenGL and Vulkan implementations.
+3. An NVRHI-backed implementation.
+4. Backend-specific window and render-surface adapters.
+5. A peer GUI backend and explicit renderer binding.
+6. Tests and runnable examples.
 
 Project metadata is shared in `project.ini`; version `0.1.0` is the current
 declared project version.

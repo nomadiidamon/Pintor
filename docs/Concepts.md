@@ -32,10 +32,16 @@ into graphics API calls or RHI operations.
 
 ## Resource descriptors
 
-Creation is expected to follow a descriptor-and-factory model. A plain
-descriptor states what should be created, including dimensions, format, usage,
-memory intent, and pipeline configuration. The selected device performs backend
-allocation and returns a typed handle.
+Creation follows a descriptor-and-factory model. Plain descriptors state what
+should be created, including dimensions, format, usage, memory intent, shader
+code, pipeline configuration, attachments, and binding layout.
+
+The public descriptor surface currently includes `BufferDesc`,
+`TextureDesc`, `SamplerDesc`, `ShaderModuleDesc`, `GraphicsPipelineDesc`,
+`ComputePipelineDesc`, `RenderPassDesc`, `FramebufferDesc`, and their
+supporting vertex and state structures. The selected device performs backend
+allocation and returns a typed handle after a concrete implementation is
+provided.
 
 This keeps construction data separate from ownership and makes resource creation
 consistent across buffer, texture, sampler, shader, pipeline, render-pass,
@@ -89,18 +95,20 @@ concrete resource handles to matching set and binding coordinates.
 
 ## Command recording
 
-The long-term command model separates recording from submission. A recorder
-captures portable operations such as binding resources, setting viewport state,
-copying, drawing, dispatching, and clearing targets.
+The command model separates recording from submission. `ICommandRecorder`
+declares portable operations such as binding resources, setting viewport state,
+copying, drawing, dispatching, inserting barriers, and beginning and ending
+dynamic render passes.
 
-Submitting a recorded sequence is a separate device operation. The recording
-interface should not vary by direct or RHI backend.
+Submitting a recorded sequence is a separate `IRenderDevice::Submit()`
+operation. The recording interface does not vary by direct or RHI backend.
+Concrete recorders and submit implementations are planned.
 
 ## Frame lifecycle
 
 A frame is a bounded lifetime for frame-owned work. The intended lifecycle
-includes beginning a frame, acquiring or resetting presentation state, recording
-commands, submitting work, and presenting or completing the frame.
+includes `BeginFrame()`, acquiring a command recorder, recording commands,
+`Submit()`, `EndFrame()`, and presentation or frame completion when required.
 
 Exact backend synchronization rules belong to implementations. The public
 lifecycle must remain consistent enough for host applications to avoid backend
@@ -109,8 +117,10 @@ names in normal frame code.
 ## Window independence
 
 Pintor does not own a window. A host supplies a native window handle and size
-through a generic provider. Presentation and graphics-context interoperability
-are graphics-specific concerns and are therefore separated from core resources.
+through `IWindowProvider`. `IRenderSurfaceProvider` optionally exposes
+graphics-context and presentation hooks such as Metal layers and OpenGL context
+management. Presentation and graphics-context interoperability remain separate
+from core resources.
 
 This allows the library to run under any host window system, including systems
 outside a game engine or application framework.
