@@ -1,0 +1,1 @@
+@page Architecture Pintor Architecture

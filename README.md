@@ -1,2 +1,3 @@
 # Pintor
-Render and GUI abstraction library for C++ and Python
+
+A standalone, windowing-system-agnostic renderer library.
