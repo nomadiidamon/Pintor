@@ -1,18 +1,21 @@
-# Prerequisites
+# C++ and compiler outputs
 *.d
 
-# Compiled Object files
+# Compiled object files
 *.slo
 *.lo
 *.o
 *.obj
+*.iobj
 
-# Precompiled Headers
+# Precompiled headers
 *.gch
 *.pch
+*.ipch
 
-# Compiled Dynamic libraries
+# Compiled dynamic libraries
 *.so
+*.so.*
 *.dylib
 *.dll
 
@@ -20,20 +23,75 @@
 *.mod
 *.smod
 
-# Compiled Static libraries
+# Compiled static libraries
 *.lai
 *.la
 *.a
 *.lib
+*.exp
 
 # Executables
 *.exe
 *.out
 *.app
+*.pdb
+*.ilk
+*.idb
+*.ipdb
 
+# Python caches and package outputs
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
 
-# Visual Studio
+# IDE: Visual Studio
 *.vcxproj*
 *.sln
 *.user
 *.filters
+*.vs
+*.slnx
+*.suo
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+*.tlog/
+*.lastbuildstate
+.vs/
+
+# IDE: VS Code workspace files
+.vscode/*
+
+# IDE: Xcode generated projects and user state
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# Build systems: Premake
+*.make
+*.mk
+Makefile
+build/
+
+# Build systems: CMake and Ninja
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+CMakeUserPresets.json
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Pintor generated files
+bin/
+bin-int/
+cpp/build/**
+vendor/bin/**

@@ -6,11 +6,11 @@
 
 #pragma once
 
-/**
- * @defgroup ResourceDescriptors Resource descriptors
- * @brief Backend-agnostic descriptions of renderer resources.
- * @{
- */
+ /**
+  * @defgroup ResourceDescriptors Resource descriptors
+  * @brief Backend-agnostic descriptions of renderer resources.
+  * @{
+  */
 
 #include "pintor/renderer/core/descriptions/BufferDesc.hpp"
 #include "pintor/renderer/core/descriptions/PipelineDesc.hpp"
@@ -19,4 +19,4 @@
 #include "pintor/renderer/core/descriptions/TextureDesc.hpp"
 #include "pintor/renderer/core/Types.hpp"
 
-/** @} */
+  /** @} */

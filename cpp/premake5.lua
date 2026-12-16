@@ -9,7 +9,7 @@ local ENABLE_VULKAN = true
 local ENABLE_NVRHI  = true
 local ENABLE_IMGUI  = true
 
-workspace "PintorRenderer"
+workspace "Pintor"
     configurations { "Debug", "Release", "Dist" }
     platforms { "x64" }
     cppdialect "C++17"
@@ -99,13 +99,57 @@ project "pintor-renderer-tests"
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
     files { "tests/**.cpp", "tests/**.hpp" }
-    includedirs { "include", "tests" }
-    links { "pintor-renderer" }
+    includedirs { "include", "tests", "vendor/googletest/googletest/include" }
+    links { "pintor-renderer", "GoogleTest" }
 
     if ENABLE_OPENGL then defines { "PINTOR_RENDERER_ENABLE_OPENGL" } end
     if ENABLE_VULKAN then defines { "PINTOR_RENDERER_ENABLE_VULKAN" } end
     if ENABLE_NVRHI then defines { "PINTOR_RENDERER_ENABLE_NVRHI" } end
     if ENABLE_IMGUI then defines { "PINTOR_RENDERER_ENABLE_IMGUI" } end
 
+
+group "Dependencies"
+
+project "GoogleTest"
+    kind "StaticLib"
+    language "C++"
+    cppdialect "C++17"
+    staticruntime "off"
+    location "build/GoogleTest"
+    targetdir ("bin/" .. outputdir .. "/%{prj.name}")
+    objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
+
+    files {
+        "vendor/googletest/googletest/src/gtest-all.cc",
+        "vendor/googletest/googletest/src/gtest_main.cc",
+    }
+
+    includedirs {
+        "vendor/googletest/googletest/include",
+        "vendor/googletest/googletest",
+    }
+
+    filter "system:windows"
+        systemversion "latest"
+        defines { "_CRT_SECURE_NO_WARNINGS" }
+
+    filter "system:linux"
+        pic "On"
+        links { "pthread" }
+
+    filter "configurations:Debug"
+        runtime "Debug"
+        symbols "On"
+
+    filter "configurations:Release"
+        runtime "Release"
+        optimize "On"
+
+    filter "configurations:Dist"
+        runtime "Release"
+        optimize "On"
+        symbols "Off"
+
+    filter {}
 
 group ""

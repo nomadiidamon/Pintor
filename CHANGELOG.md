@@ -7,6 +7,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Added
 
+- Added renderer-independent GUI contracts for frame input, draw lists,
+  draw commands, texture identifiers, and an `IGuiBackend` factory.
+- Added an `ImGuiBackend` stub and a no-op `IGuiRendererBinding` implementation.
+  Both establish the GUI integration boundary without linking Dear ImGui or
+  implementing font-atlas upload and draw recording.
+- Added a GoogleTest `Span<T>` test project.
 - Added C++17-compatible public renderer contracts for:
   - Resource descriptors for buffers, textures, samplers, shaders, pipelines,
     render passes, framebuffers, vertex layouts, and binding layouts.
@@ -30,6 +36,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   backend and GUI build groups.
 - Added project metadata and MIT licensing.
 - Added architecture, concepts, semantics, build, and status documentation.
+- Added repository maintenance scripts for Premake installation and generated
+  Visual Studio project generation/reset.
 
 ### Changed
 

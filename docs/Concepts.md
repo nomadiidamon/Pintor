@@ -129,10 +129,19 @@ outside a game engine or application framework.
 
 A GUI backend provides input and draw-data integration for a selected GUI
 library. It is independent of the render-device and command-recorder interfaces.
+`GuiFrameInput` is a platform-neutral snapshot, while `GuiDrawData` contains
+tier-neutral vertices, indices, draw commands, clipping rectangles, and texture
+identifiers.
 
 An explicit optional adapter may connect GUI output to renderer resources and
-recording calls. The GUI backend does not become a mandatory renderer layer,
-and a renderer does not need to know the GUI library.
+recording calls. `IGuiRendererBinding` is the only public Pintor type that
+depends on both a GUI backend and a renderer device. The GUI backend does not
+become a mandatory renderer layer, and a renderer does not need to know the GUI
+library.
+
+The included `ImGuiBackend` is currently a stub. It accepts frame input, emits
+empty draw data, performs no texture registration, and exposes no native
+context. Real Dear ImGui integration and binding operations remain planned.
 
 ## Result-oriented failures
 

@@ -8,9 +8,11 @@ The project is currently in an architecture and type-foundation phase. Its
 implemented public surface is small and deliberately explicit: core renderer
 types, generation-checked handles, format helpers, backend identity,
 recoverable error/result types, resource and pipeline descriptors, and the
-renderer/device interfaces. The new public APIs are declaration-only; resource
-creation implementations, command execution, presentation, and graphics
-backends are not yet implemented.
+renderer/device interfaces. A renderer-independent GUI backend contract,
+Dear ImGui stub backend, and optional GUI/renderer binding are also present.
+The public APIs are declaration-only; resource creation implementations,
+command execution, presentation, graphics backends, real Dear ImGui integration,
+and GUI draw recording are not yet implemented.
 
 ## Goals
 
@@ -64,6 +66,19 @@ Platform and renderer interop contracts are under:
 - `cpp/include/pintor/renderer/RenderSurfaceProvider.hpp` -
   host-window, Metal, and optional OpenGL surface hooks.
 
+The GUI integration surface is under:
+
+- `cpp/include/pintor/gui/GuiBackend.hpp` - renderer-independent GUI input,
+  draw-data, texture-id, and backend contracts.
+- `cpp/include/pintor/gui/imgui_backend/ImGuiBackend.hpp` -
+  a Dear ImGui-shaped stub that returns empty draw data.
+- `cpp/include/pintor/GuiRendererBinding.hpp` -
+  an optional adapter between GUI draw data and renderer command recording.
+
+The GUI and renderer implementations are currently stubs. `CreateGuiBackend()`
+returns the ImGui stub, and `CreateGuiRendererBinding()` constructs a binding
+whose operations report `UnsupportedFeature`.
+
 Backend name and format helper implementations are in `cpp/src/core/types/`.
 The library targets C++17 for compatibility with existing C++17 projects.
 
@@ -71,11 +86,15 @@ The library targets C++17 for compatibility with existing C++17 projects.
 
 ```text
 cpp/
-  include/pintor/platform/       Native-window provider contracts
-  include/pintor/renderer/       Surface-provider contracts
-  include/pintor/renderer/core/  Public core, descriptor, and device headers
-  src/core/types/                Current type implementations
-  premake5.lua                   C++17 Premake workspace and build toggles
+  include/pintor/               Public GUI, platform, binding, and renderer headers
+  include/pintor/platform/      Native-window provider contracts
+  include/pintor/renderer/      Surface-provider contracts
+  include/pintor/renderer/core/ Public core, descriptor, and device headers
+  src/core/types/               Current type implementations
+  src/gui/                     GUI backend dispatch and stub implementations
+  src/GuiRendererBinding.cpp   Stub GUI/renderer binding
+  tests/renderer/core/         GoogleTest unit tests
+  premake5.lua                 C++17 Premake workspace and build toggles
 docs/
   Architecture.md                 Repository structure and implementation tiers
   Concepts.md                     Core vocabulary and design principles
@@ -86,6 +105,12 @@ project.ini                        Shared project metadata
 ## Build
 
 Premake5 is the C++ build entry point:
+
+To install Premake locally, run `python cpp/scripts/install_premake5.py` from
+the repository root. Unless Premake is already on `PATH`, it is installed to
+`cpp/vendor/bin/premake`. On Windows, run `cpp/scripts/Win-GenCPP.bat` to
+generate the Visual Studio 2022 solution and `cpp/scripts/ResetCPP.bat` to
+remove generated C++ project and build files.
 
 ```sh
 cd cpp
@@ -116,7 +141,8 @@ Planned work includes:
 3. An NVRHI-backed implementation.
 4. Backend-specific window and render-surface adapters.
 5. A peer GUI backend and explicit renderer binding.
-6. Tests and runnable examples.
+6. Real Dear ImGui integration and GUI draw recording.
+7. Tests and runnable examples.
 
 Project metadata is shared in `project.ini`; version `0.1.0` is the current
 declared project version.

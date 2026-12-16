@@ -102,6 +102,22 @@ implementation.
 does not copy or retain its elements. The referenced container or array must
 remain alive and unmoved for the span's lifetime.
 
+### GUI backend and binding stubs
+
+`CreateGuiBackend(GuiBackendKind::ImGui)` constructs `ImGuiBackend`.
+The stub currently:
+
+- accepts `GuiFrameInput` without forwarding it to a native GUI context;
+- produces an empty `GuiDrawData` from `Render()`;
+- ignores texture registration and unregistration calls; and
+- returns `nullptr` from `GetNativeContext()`.
+
+`CreateGuiRendererBinding()` constructs a binding object, but
+`UploadFontAtlas()`, `RecordDrawData()`, and `RegisterRendererTexture()` return
+`ErrorCode::UnsupportedFeature`. `UnregisterRendererTexture()` is currently
+empty. These are architectural smoke-test implementations, not usable GUI
+rendering.
+
 ### Resource descriptors
 
 The `ResourceDesc.hpp` umbrella and individual headers under `descriptions/`

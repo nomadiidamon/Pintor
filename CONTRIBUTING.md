@@ -14,16 +14,16 @@ All contributors are expected to follow our [Code of Conduct](https://nomadiidam
 
 This repository separates **implementation** from **shared semantics and concepts**:
 
-- **Shared concepts and semantics** are in [Concepts](https://nomadiidamon.github.io/Pintor/Concepts.html) and [Semantics](https://nomadiidamon.github.io/Pintor/Semantics.html). They describe the active Python behavior and intended future contract.
-- **Implementations** live in `cpp/` and `python/`, each with its own tooling. Python is currently a placeholder; see the [Python guide](https://nomadiidamon.github.io/Pintor/python_implementation.html) and [Python guide](https://nomadiidamon.github.io/Pintor/cpp_implementation.html).
+- **Shared concepts and semantics** are in [Concepts](https://nomadiidamon.github.io/Pintor/Concepts.html) and [Semantics](https://nomadiidamon.github.io/Pintor/Semantics.html). They describe the C++ API contract and intended implementation behavior.
+- **Implementation** currently lives in `cpp/`. Python has not yet been implemented.
 - **Shared metadata** (version, contributors, etc.) lives in `project.ini`.
-- **Examples** live under `examples/`.
+- **Examples** do not exist yet; runnable code should live under `cpp/tests/` until an examples target is added.
 
 See [Architecture](https://nomadiidamon.github.io/Pintor/Architecture.html) for the full layout.
 
 ### Ground Rules
 
-- A behavior change starts in [Semantics](https://nomadiidamon.github.io/Pintor/Semantics.html) or [Concepts](https://nomadiidamon.github.io/Pintor/Concepts.html). Update the active C++ implementation; describe any intended Python follow-up when relevant.
+- A behavior change starts in [Semantics](https://nomadiidamon.github.io/Pintor/Semantics.html) or [Concepts](https://nomadiidamon.github.io/Pintor/Concepts.html). Update the C++ implementation and tests when applicable.
 - Do not introduce cross-language build dependencies. Each language keeps its native tooling.
 - Do not duplicate project-wide metadata; update `project.ini`.
 - Keep docs and examples in the matching language subtree.
@@ -51,39 +51,13 @@ git clone --recursive https://github.com/nomadiidamon/Pintor <desiredLocation>
 
 ```bash
 cd cpp
+python scripts/install_premake5.py
 premake5 <action>   # e.g. vs2022, gmake2
 ```
 
-Format code with `cpp/scripts/format.sh`.
-
-### Python
-
-Python 3.10 or newer is required. From the `python/` directory, create a virtual environment and install the package in editable mode **with the `dev` extra**, which installs the development dependencies (pytest, linters/formatters, etc.) defined under `[project.optional-dependencies]` in `python/pyproject.toml`:
-
-```bash
-cd python
-python -m venv .venv
-```
-
-#### Windows: Command Prompt
-
-```bat
-.venv\Scripts\activate
-```
-
-#### macOS and Linux
-
-```bash
-source .venv/bin/activate
-```
-
-#### Install dependencies and run tests
-
-```bash
-pip install -e ".[dev]"
-```
-
-Run the tests with `pytest`.
+On Windows, `cpp/scripts/Win-GenCPP.bat` generates the Visual Studio 2022
+solution. Use `cpp/scripts/ResetCPP.bat` to remove generated C++ project and
+build files.
 
 ## Naming Conventions
 
@@ -102,7 +76,7 @@ Examples:
 - Class static variables (public): `sName`, `sArray`, etc.
 - Boolean values: `bHasAccess`, `b_Access`, etc.
 
-### Python
+### Python (planned)
 
 Follow [PEP 8](https://peps.python.org/pep-0008/):
 

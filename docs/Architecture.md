@@ -13,7 +13,11 @@ cpp/
   include/pintor/platform/       Native-window provider contracts
   include/pintor/renderer/       Surface-provider contracts
   include/pintor/renderer/core/  Public C++ core, descriptor, and device types
+  include/pintor/gui/            Renderer-independent GUI and ImGui stub contracts
+  include/pintor/GuiRendererBinding.hpp
+                                 Optional GUI/renderer adapter
   src/core/types/                Implementations for backend and format helpers
+  src/gui/                       GUI dispatch and stub implementations
   premake5.lua                   C++17 library and test workspace
 docs/                            Doxygen documentation pages
 project.ini                        Shared project metadata
@@ -42,10 +46,16 @@ The present public surface is a foundational core:
   `IRenderSurfaceProvider` declare the root device, command, window, and
   presentation contracts.
 - `Span<T>` supplies non-owning contiguous views to public APIs.
+- `gui::IGuiBackend` describes renderer-independent GUI input, draw data,
+  texture identifiers, and backend lifecycle operations.
+- `ImGuiBackend` provides a compile-and-link stub with empty draw data.
+- `IGuiRendererBinding` declares the optional bridge from GUI draw data to
+  renderer resources and command recording.
 
 These additions declare C++ interfaces and value types. The repository does
-not yet contain implementations of those interfaces, a swapchain, a GUI
-backend, or a graphics backend.
+not yet contain renderer implementations, a swapchain, real ImGui integration,
+or a graphics backend. The GUI backend and binding implementations are
+architectural stubs: they return empty data or report unsupported operations.
 
 ## Intended type tiers
 
@@ -113,6 +123,12 @@ from or contain a renderer, and a renderer should not know about GUI frameworks.
 If integration is needed, an explicit adapter constructs or binds a GUI backend
 to the host's chosen renderer. This preserves standalone use and avoids making
 the GUI an engine-specific layer.
+
+The current GUI peer is `IGuiBackend`. It receives platform-independent frame
+input and produces `GuiDrawData`; it never owns renderer resources or a
+command recorder. `IGuiRendererBinding` is the one public adapter that refers
+to both sides. `ImGuiBackend` is a stub implementation and does not create or
+depend on a native Dear ImGui context.
 
 ## Error and status model
 
