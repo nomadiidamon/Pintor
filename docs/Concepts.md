@@ -78,6 +78,9 @@ The backend tier communicates responsibility:
 - **Direct:** explicit API and resource-state management.
 - **RHI:** state and synchronization delegated to the abstraction.
 
+The repository currently has NVRHI-shaped tier interfaces and a stub
+implementation. It does not link or initialize the NVRHI library.
+
 ## Binding model
 
 Pintor uses set and binding coordinates for resource association:
@@ -102,7 +105,8 @@ dynamic render passes.
 
 Submitting a recorded sequence is a separate `IRenderDevice::Submit()`
 operation. The recording interface does not vary by direct or RHI backend.
-Concrete recorders and submit implementations are planned.
+OpenGL, Vulkan, and NVRHI recorders are present as stubs and currently discard
+recorded operations. Concrete recorders and submit implementations are planned.
 
 ## Frame lifecycle
 

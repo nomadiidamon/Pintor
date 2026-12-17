@@ -24,14 +24,20 @@ Pintor currently has:
 - A Dear ImGui-shaped GUI backend stub.
 - A stub GUI/renderer binding.
 - A Premake5 workspace with backend and GUI build toggles.
+- A compile-time `CreateRenderDevice()` / `GetAvailableBackends()` dispatch.
+- Direct-tier OpenGL and Vulkan device/recorder declarations and stubs.
+- RHI-tier NVRHI device/recorder declarations and stubs.
+- GoogleTest coverage for enabled, disabled, unknown, and unimplemented backend
+  factory selections.
 - GoogleTest integration and `Span<T>` unit tests.
 - Shared project metadata in `project.ini`.
 - Architecture, concepts, semantics, and repository documentation.
 
 The current implementation is not a graphics runtime:
 
-- No concrete `IRenderDevice` implementation exists.
-- No concrete `ICommandRecorder` implementation exists.
+- OpenGL, Vulkan, and NVRHI are discoverable as stub implementations only.
+- No concrete `IRenderDevice` implementation performs GPU resource allocation.
+- No concrete `ICommandRecorder` implementation executes GPU commands.
 - No swapchain or presentation implementation exists.
 - No direct or RHI graphics backend is implemented.
 - The Dear ImGui backend does not generate real draw data.
@@ -186,12 +192,19 @@ Exit criteria:
 
 ### Phase 4: Backend discovery and factory
 
-1. Implement the `CreateRenderDevice()` dispatch.
-2. Implement `GetAvailableBackends()` with build-enabled values.
-3. Return `UnsupportedBackend` for disabled or unknown backends.
+Status: implemented for compile-time-enabled OpenGL, Vulkan, and NVRHI stubs.
+The remaining device metadata and validation work requires functional
+implementations.
+
+1. Implement the `CreateRenderDevice()` dispatch. (Complete for registered stub
+   backends.)
+2. Implement `GetAvailableBackends()` with build-enabled values. (Complete.)
+3. Return `UnsupportedBackend` for disabled or unknown backends. (Complete.)
 4. Validate `DeviceCreateInfo` and surface requirements.
 5. Populate backend names, driver versions, API versions, and capabilities.
+   (Stub names and tier/API labels currently exist.)
 6. Keep all backend-specific headers behind the existing build macros.
+   (Complete.)
 
 Exit criteria:
 

@@ -9,10 +9,14 @@ implemented public surface is small and deliberately explicit: core renderer
 types, generation-checked handles, format helpers, backend identity,
 recoverable error/result types, resource and pipeline descriptors, and the
 renderer/device interfaces. A renderer-independent GUI backend contract,
-Dear ImGui stub backend, and optional GUI/renderer binding are also present.
-The public APIs are declaration-only; resource creation implementations,
-command execution, presentation, graphics backends, real Dear ImGui integration,
-and GUI draw recording are not yet implemented.
+Dear ImGui stub backend, optional GUI/renderer binding, direct- and RHI-tier
+interfaces, and a compile-time device factory are also present.
+
+OpenGL, Vulkan, and NVRHI have factory and recorder/device declarations, but
+their implementations are stubs: resource creation and buffer writes report
+`UnsupportedFeature`, command and lifecycle operations are no-ops, and native
+handles/backbuffers are empty. Real graphics execution, presentation, Dear
+ImGui integration, and GUI draw recording are not yet implemented.
 
 ## Goals
 
@@ -79,6 +83,11 @@ The GUI and renderer implementations are currently stubs. `CreateGuiBackend()`
 returns the ImGui stub, and `CreateGuiRendererBinding()` constructs a binding
 whose operations report `UnsupportedFeature`.
 
+The renderer factory currently dispatches to compile-time-enabled backend
+stubs. `GetAvailableBackends()` reports only enabled OpenGL, Vulkan, or NVRHI
+groups. `CreateRenderDevice()` returns `UnsupportedBackend` for disabled and
+unknown backends.
+
 Backend name and format helper implementations are in `cpp/src/core/types/`.
 The library targets C++17 for compatibility with existing C++17 projects.
 
@@ -91,8 +100,12 @@ cpp/
   include/pintor/renderer/      Surface-provider contracts
   include/pintor/renderer/core/ Public core, descriptor, and device headers
   src/core/types/               Current type implementations
+  src/core/DeviceFactory.cpp    Compile-time backend dispatch
   src/gui/                     GUI backend dispatch and stub implementations
   src/GuiRendererBinding.cpp   Stub GUI/renderer binding
+  src/direct/gl/               OpenGL tier and recorder stubs
+  src/direct/vulkan/           Vulkan tier and recorder stubs
+  src/rhi/nvrhi_backend/       NVRHI tier and recorder stubs
   tests/renderer/core/         GoogleTest unit tests
   premake5.lua                 C++17 Premake workspace and build toggles
 docs/
@@ -122,8 +135,8 @@ The Premake script also supports the `vs2022` and `xcode4` actions and keeps
 optional backend groups behind `ENABLE_OPENGL`, `ENABLE_VULKAN`,
 `ENABLE_NVRHI`, and `ENABLE_IMGUI` flags.
 
-These flags describe the intended build layout. No OpenGL, Vulkan, NVRHI, or
-Dear ImGui implementation is present in the current checkout.
+These flags control which backend discovery and stub source groups are compiled.
+They do not enable functional graphics or Dear ImGui implementations.
 
 ## Documentation
 

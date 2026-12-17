@@ -7,6 +7,27 @@ the intended semantics of APIs that are not implemented yet.
 
 ## Implemented behavior
 
+### Backend factory and backend stubs
+
+`GetAvailableBackends()` returns only the OpenGL, Vulkan, and NVRHI kinds
+enabled by the matching `PINTOR_RENDERER_ENABLE_*` build definitions.
+`CreateRenderDevice()` dispatches to an enabled backend and returns
+`ErrorCode::UnsupportedBackend` for disabled, unknown, or unimplemented
+backends.
+
+When enabled, OpenGL, Vulkan, and NVRHI construct owning stub device objects:
+
+- creation and buffer-write operations return `ErrorCode::UnsupportedFeature`;
+- resource destruction is currently empty;
+- frame lifecycle and submission methods are no-ops;
+- command recorder methods are no-ops;
+- mapping and native handles return null;
+- direct and RHI current-backbuffer queries return empty texture handles.
+
+Successful stub construction only proves that the factory selected and
+created the requested type. It does not initialize a graphics API or perform
+GPU work.
+
 ### Public interfaces and value descriptors
 
 The public headers declare C++ interfaces and descriptors for renderer

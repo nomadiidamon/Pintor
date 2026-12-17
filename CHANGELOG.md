@@ -7,6 +7,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Added
 
+- Added `CreateRenderDevice()` and `GetAvailableBackends()` dispatch in
+  `DeviceFactory.cpp`, controlled by compile-time `PINTOR_RENDERER_ENABLE_*`
+  definitions.
+- Added direct-tier interfaces and stub devices/recorders for OpenGL and
+  Vulkan.
+- Added RHI-tier interfaces and a stub NVRHI device/recorder.
+- Added GoogleTest coverage for enabled, disabled, unknown, and unimplemented
+  backend factory selections.
 - Added renderer-independent GUI contracts for frame input, draw lists,
   draw commands, texture identifiers, and an `IGuiBackend` factory.
 - Added an `ImGuiBackend` stub and a no-op `IGuiRendererBinding` implementation.
@@ -41,6 +49,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ### Changed
 
+- Clarified that OpenGL, Vulkan, and NVRHI are discoverable compile-time
+  backend groups but remain non-functional stubs.
+- Updated repository status documentation to distinguish implemented contracts
+  and build dispatch from resource allocation, command execution, presentation,
+  real GUI integration, and GPU backends.
 - Replaced the placeholder README with repository status, goals, current C++
   surface, build instructions, layout, and roadmap information.
 - Replaced placeholder architecture, concepts, and semantics pages with

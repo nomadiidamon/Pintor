@@ -17,7 +17,11 @@ cpp/
   include/pintor/GuiRendererBinding.hpp
                                  Optional GUI/renderer adapter
   src/core/types/                Implementations for backend and format helpers
+  src/core/DeviceFactory.cpp     Compile-time backend discovery and dispatch
   src/gui/                       GUI dispatch and stub implementations
+  src/direct/gl/                 OpenGL device and recorder stubs
+  src/direct/vulkan/             Vulkan device and recorder stubs
+  src/rhi/nvrhi_backend/         NVRHI device and recorder stubs
   premake5.lua                   C++17 library and test workspace
 docs/                            Doxygen documentation pages
 project.ini                        Shared project metadata
@@ -53,9 +57,12 @@ The present public surface is a foundational core:
   renderer resources and command recording.
 
 These additions declare C++ interfaces and value types. The repository does
-not yet contain renderer implementations, a swapchain, real ImGui integration,
-or a graphics backend. The GUI backend and binding implementations are
-architectural stubs: they return empty data or report unsupported operations.
+have compile-time backend dispatch and stub Direct/RHI implementations, but it
+does not yet contain functional resource allocation, command execution,
+presentation, real ImGui integration, or graphics API initialization. The GUI
+backend/binding implementations and the OpenGL, Vulkan, and NVRHI
+devices/recorders are architectural stubs: they return unsupported operations,
+empty data, or no-op behavior as documented by their headers.
 
 ## Intended type tiers
 
@@ -77,6 +84,11 @@ The design is divided into stable tiers as the API grows:
 4. **Backend implementations**
    Direct backends implement graphics APIs explicitly; RHI backends implement
    the same root concepts through a higher-level abstraction.
+
+OpenGL and Vulkan currently provide direct-tier stub types. NVRHI provides an
+RHI-tier stub type. `CreateRenderDevice()` dispatches only to backends enabled
+by Premake macros. None of these stubs initializes an external API or
+vendor library.
 
 The direct and RHI tiers should remain sibling implementations. Neither
 should expose a second application-facing command vocabulary.
@@ -102,8 +114,10 @@ RHI tier includes implementations such as NVRHI. Optional backend support
 should be compile-time selectable and should not require unsupported SDK
 dependencies for unrelated builds.
 
-No backend implementation currently exists, so these identifiers are
-capability and namespace foundations rather than statements of GPU support.
+Backend identifiers are capability and namespace foundations. The factory
+reports enabled backend groups and constructs their stub device types; it does
+not imply that a GPU implementation is available. Direct D3D12 and Metal
+implementations are not present.
 
 ## Platform boundary
 
