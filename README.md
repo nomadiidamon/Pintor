@@ -1,3 +1,5 @@
+@mainpage Pintor
+
 # Pintor
 
 Pintor is a standalone, windowing-system-agnostic rendering library for C++.
