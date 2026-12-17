@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed outdated documentation checks that prevented GitHub Pages deployment.
+
 ### Added
 
 - Added `CreateRenderDevice()` and `GetAvailableBackends()` dispatch in

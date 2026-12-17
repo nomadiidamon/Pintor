@@ -124,18 +124,32 @@ jobs:
 
       - name: Verify documentation output
         run: |
-          test -f docs/html/index.html
-          test -f docs/html/project.ini
-          test -f docs/html/Architecture.html
-          test -f docs/html/Concepts.html
-          test -f docs/html/Semantics.html
-          grep -q "Top-Level Layout" docs/html/Architecture.html
-          grep -q "Core Concepts" docs/html/Concepts.html
-          grep -q "Catalog lookup" docs/html/Semantics.html
-          test -s docs/html/contributing.html
-          test -s docs/html/codeofconduct.html
-          grep -q "Getting Started" docs/html/contributing.html
-          grep -q "Our Pledge" docs/html/codeofconduct.html
+          failed=0
+          for file in index.html project.ini Architecture.html Concepts.html Semantics.html contributing.html codeofconduct.html; do
+            if [ ! -s "docs/html/$file" ]; then
+              echo "::error::Documentation output is missing or empty: docs/html/$file"
+              failed=1
+            fi
+          done
+
+          check_page() {
+            local file="docs/html/$1"
+            local title="$2"
+            if [ -s "$file" ] && ! grep -Fq -- "$title" "$file"; then
+              echo "::error::Documentation page $file does not contain its expected title: $title"
+              failed=1
+            fi
+          }
+
+          check_page Architecture.html "Pintor Architecture"
+          check_page Concepts.html "Pintor Concepts"
+          check_page Semantics.html "Pintor Semantics"
+          check_page contributing.html "Contributing Guidelines"
+          check_page codeofconduct.html "Code of Conduct"
+
+          if [ "$failed" -ne 0 ]; then
+            exit 1
+          fi
           echo "Documentation generated successfully"
 
       - name: Upload Pages artifact
