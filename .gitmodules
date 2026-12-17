@@ -1,0 +1,4 @@
+[submodule "cpp/vendor/googletest"]
+	path = cpp/vendor/googletest
+	url = https://github.com/nomadiidamon/googletest
+	branch = vesper-premake
