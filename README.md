@@ -142,10 +142,10 @@ They do not enable functional graphics or Dear ImGui implementations.
 
 ## Documentation
 
-- [Architecture](docs/Architecture.md)
-- [Semantics](docs/Semantics.md)
-- [Concepts](docs/Concepts.md)
-- [Contributing](CONTRIBUTING.md)
+- [Architecture](https://nomadiidamon.github.io/Pintor/Architecture.html)
+- [Semantics](https://nomadiidamon.github.io/Pintor/Semantics.html)
+- [Concepts](https://nomadiidamon.github.io/Pintor/Concepts.html)
+- [Contributing](https://nomadiidamon.github.io/Pintor/contributing.html)
 
 ## Status and roadmap
 
